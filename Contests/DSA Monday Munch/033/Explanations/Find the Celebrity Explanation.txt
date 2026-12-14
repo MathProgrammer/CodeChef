@@ -1,0 +1,56 @@
+We can use at most N - 1 comparisons to find the celebrity 
+
+Let us look at M[i][j] 
+
+1. M[i][j] = 1, that means i cannot be the celebrity since i knows j 
+2. M[i][j] = 0, that means j cannot be the celebrity since j is not known 
+
+In either case, we can eliminate one of the two candidates (i, j)
+
+We can do N - 1 matches and eliminate (N - 1) candidates. 
+
+At last, check if the survivor is the winner. 
+
+M[i][winner] = 1 and M[winner][i] = 0 for all i =/= winner 
+
+-----
+
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() 
+{
+	int no_of_people; 
+	cin >> no_of_people; 
+	
+	vector <string> M(no_of_people);
+	for(int i = 0; i < no_of_people; i++)
+	{
+	    cin >> M[i];
+	}
+
+    int winner = 0;
+    for(int i = 1; i < no_of_people; i++)
+    {
+        int candidate_1 = winner, candidate_2 = i; 
+        winner = (M[candidate_1][candidate_2] == '0' ? candidate_1 : candidate_2);
+    }
+    
+    const int NO_WINNER = -1;
+    for(int i = 0; i < no_of_people; i++)
+    {
+        if(winner == i)
+        {
+            continue;
+        }
+        
+        if(M[winner][i] == '1' || M[i][winner] == '0')
+        {
+            winner = NO_WINNER;
+            break;
+        }
+    }
+    
+    cout << winner << "\n";
+    return 0;
+}
